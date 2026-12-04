@@ -6,7 +6,8 @@
 #' @param lag Which lag (how far back) to be included in the differencing calculation.
 #'  Negative lags are leads.
 #'
-#' @return A numeric vector
+#' @return A vector of the same length and type as `x`. Character vectors and
+#'   factors are supported.
 #'
 #' @details
 #'
@@ -18,6 +19,8 @@
 #' __Lag Calculation__
 #'
 #' A lag is an offset of `lag` periods. `NA` values are returned for the number of `lag` periods.
+#' If the absolute offset is at least the length of `x`, the result contains
+#' a missing value for every input element.
 #'
 #' __Lead Calculation__
 #'
@@ -64,15 +67,15 @@ lag_vec <- function(x, lag = 1) {
     # Checks
     if (length(lag) > 1) stop(call. = FALSE, "lag_vec(length(lag) > 1): Multiple lags detected. Use tk_augment_lags().")
 
-    if(length(x) < lag) {
-        ret_vec <- NULL
-    } else {
-        ret_vec <- xts::lag.xts(
-            x           = x,
-            k           = lag,
-            na.pad      = TRUE
-        )
+    if (length(x) < abs(lag)) {
+        return(x[rep(NA_integer_, length(x))])
     }
+
+    ret_vec <- xts::lag.xts(
+        x           = x,
+        k           = lag,
+        na.pad      = TRUE
+    )
 
     pad_len <- length(x) - length(ret_vec)
     if (pad_len > 0) {
