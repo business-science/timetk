@@ -1,3 +1,7 @@
+# timetk (development version)
+
+- `log_interval_vec()` accepts `na.rm = TRUE` to estimate limits from observed values while preserving missing values in place (#148).
+
 # timetk 2.9.0
 
 ### Anomalize Integration:
