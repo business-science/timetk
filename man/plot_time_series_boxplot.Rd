@@ -56,6 +56,7 @@ plot_time_series_boxplot(
 \item "1 week"
 \item "3 years"
 \item "30 minutes"
+\item "100 milliseconds" for date-time values
 }}
 
 \item{.color_var}{A categorical column that can be used to change the
