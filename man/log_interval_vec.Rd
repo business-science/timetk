@@ -10,7 +10,8 @@ log_interval_vec(
   limit_lower = "auto",
   limit_upper = "auto",
   offset = 0,
-  silent = FALSE
+  silent = FALSE,
+  na.rm = FALSE
 )
 
 log_interval_inv_vec(x, limit_lower, limit_upper, offset = 0)
@@ -28,6 +29,9 @@ If set to "auto",  selects a value that is 10\% greater than the maximum value.}
 Useful when the data contains values less than or equal to zero.}
 
 \item{silent}{Whether or not to report the parameter selections as a message.}
+
+\item{na.rm}{If \code{TRUE}, exclude missing values when computing limits and
+checking the input. Missing values remain in their original positions.}
 }
 \value{
 A \code{numeric} vector of the transformed series.

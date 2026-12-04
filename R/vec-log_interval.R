@@ -13,6 +13,8 @@
 #' @param offset An offset to include in the log transformation.
 #'  Useful when the data contains values less than or equal to zero.
 #' @param silent Whether or not to report the parameter selections as a message.
+#' @param na.rm If `TRUE`, exclude missing values when computing limits and
+#'  checking the input. Missing values remain in their original positions.
 #'
 #' @returns A `numeric` vector of the transformed series.
 #'
@@ -68,15 +70,17 @@ NULL
 
 #' @rdname log_interval_vec
 #' @export
-log_interval_vec <- function(x, limit_lower = "auto", limit_upper = "auto", offset = 0, silent = FALSE) {
+log_interval_vec <- function(x, limit_lower = "auto", limit_upper = "auto", offset = 0, silent = FALSE, na.rm = FALSE) {
 
     if (!is.numeric(x)) rlang::abort("Non-numeric data detected. 'x' must be numeric.")
 
     x <- x + offset
-    if (any(x <= 0)) rlang::abort("x <= 0: Try using an offset to avoid values less than or equal to zero.")
+    if (!na.rm && anyNA(x)) rlang::abort("Missing values detected. Try replacing missing values.")
+    if (na.rm && all(is.na(x))) return(x)
+    if (any(x <= 0, na.rm = na.rm)) rlang::abort("x <= 0: Try using an offset to avoid values less than or equal to zero.")
 
-    max_x   <- max(x)
-    min_x   <- min(x)
+    max_x   <- max(x, na.rm = na.rm)
+    min_x   <- min(x, na.rm = na.rm)
     range_x <- abs(max_x - min_x)
 
     # Convert character strings to numeric
@@ -84,7 +88,6 @@ log_interval_vec <- function(x, limit_lower = "auto", limit_upper = "auto", offs
     limit_upper <- auto_limit_upper(limit_upper, max_x, range_x)
 
     # Checks
-    if (any(is.na(x))) rlang::abort("Missing values detected. Try replacing missing values.")
     if (limit_upper <= max_x) rlang::abort("limit_upper <= max(x): This results in NaN. Try increasing limit_upper to a value greater than or equal to max(x).")
     if (limit_lower >= min_x) rlang::abort("limit_lower >= min(x): This results in NaN. Try decreasing limit_lower to a value less than or equal to min(x).")
 
