@@ -145,13 +145,13 @@ fourier_vec.POSIXct <- function(x, period, K = 1, type = c("sin", "cos"), scale_
 #' @export
 fourier_vec.yearmon <- function(x, period, K = 1, type = c("sin", "cos"), scale_factor = NULL) {
 
-    x_scaled <- x * 12
-    calc_fourier(x = x, period = period, K = K, type = type)
+    x_scaled <- as.numeric(x) * 12
+    calc_fourier(x = x_scaled, period = period, K = K, type = type)
 }
 
 #' @export
 fourier_vec.yearqtr <- function(x, period, K = 1, type = c("sin", "cos"), scale_factor = NULL) {
-    x_scaled <- x * 4
+    x_scaled <- as.numeric(x) * 4
     calc_fourier(x = x_scaled, period = period, K = K, type = type)
 }
 
