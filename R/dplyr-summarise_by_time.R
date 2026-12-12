@@ -20,7 +20,10 @@
 #'
 #' @param .data A `tbl` object or `data.frame`
 #' @param .date_var A column containing date or date-time values to summarize.
-#'  If missing, attempts to auto-detect date column.
+#'   If missing, the function attempts to auto-detect the date column.
+#'   Use a named selection such as `c(quarter_date = date)` to rename the
+#'   date column in the result. In `c("{.by}_{.date_var}" = date)`, `.by`
+#'   is the time unit and `.date_var` is the original column name.
 #' @param ... Name-value pairs of summary functions.
 #'   The name will be the name of the variable in the result.
 #'
@@ -76,7 +79,7 @@
 #' m4_daily %>%
 #'     group_by(id) %>%
 #'     summarise_by_time(
-#'         .date_var = date,
+#'         .date_var = c("{.date_var}_{.by}" = date),
 #'         .by       = "month", # Setup for monthly aggregation
 #'         # Summarization
 #'         value  = first(value)
@@ -134,17 +137,35 @@ summarise_by_time.data.frame <- function(.data, .date_var, .by = "day", ...,
 
     data_groups_expr   <- rlang::syms(dplyr::group_vars(.data))
     date_var_expr      <- rlang::enquo(.date_var)
+    date_var_call      <- rlang::quo_get_expr(date_var_expr)
+    date_name          <- NULL
 
     # Check date_var
     if (rlang::quo_is_missing(date_var_expr)) {
         date_var_text <- tk_get_timeseries_variables(.data)[1]
         date_var_expr <- rlang::sym(date_var_text)
+    } else if (rlang::is_call(date_var_call, "c") && rlang::is_named(rlang::call_args(date_var_call))) {
+        date_selection <- tidyselect::eval_select(date_var_expr, .data)
+        if (length(date_selection) != 1L) {
+            rlang::abort("`.date_var` must select exactly one date column.")
+        }
+        date_var_expr <- rlang::sym(names(.data)[date_selection])
+        date_name <- names(date_selection)
     }
 
     # Check index exists
     date_var_text <- rlang::quo_name(date_var_expr)
     if (!date_var_text %in% names(.data)) {
         rlang::abort(stringr::str_glue("Attempting to use .date_var = {date_var_text}. Column does not exist in .data. Please specify a date or date-time column."))
+    }
+
+    if (!is.null(date_name)) {
+        date_name <- as.character(stringr::str_glue_data(
+            list(.date_var = date_var_text, .by = .by), date_name, .envir = emptyenv()
+        ))
+        if (!rlang::is_string(date_name) || !nzchar(date_name)) {
+            rlang::abort("The date name template must produce one non-empty column name.")
+        }
     }
 
     # Choose .type lubridate function
@@ -169,6 +190,9 @@ summarise_by_time.data.frame <- function(.data, .date_var, .by = "day", ...,
         dplyr::arrange(!! date_var_expr, .by_group = TRUE) %>%
         dplyr::summarize(...)
 
+    if (!is.null(date_name)) {
+        ret_tbl <- dplyr::rename(ret_tbl, !! date_name := tidyselect::all_of(date_var_text))
+    }
 
     return(ret_tbl)
 
