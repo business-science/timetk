@@ -27,7 +27,10 @@ summarize_by_time(
 \item{.data}{A \code{tbl} object or \code{data.frame}}
 
 \item{.date_var}{A column containing date or date-time values to summarize.
-If missing, attempts to auto-detect date column.}
+If missing, the function attempts to auto-detect the date column.
+Use a named selection such as \code{c(quarter_date = date)} to rename the
+date column in the result. In \code{c("\{.by\}_\{.date_var\}" = date)}, \code{.by}
+is the time unit and \code{.date_var} is the original column name.}
 
 \item{.by}{A time unit to summarise by.
 Time units are collapsed using \code{lubridate::floor_date()} or \code{lubridate::ceiling_date()}.
@@ -95,7 +98,7 @@ library(dplyr)
 m4_daily \%>\%
     group_by(id) \%>\%
     summarise_by_time(
-        .date_var = date,
+        .date_var = c("{.date_var}_{.by}" = date),
         .by       = "month", # Setup for monthly aggregation
         # Summarization
         value  = first(value)
