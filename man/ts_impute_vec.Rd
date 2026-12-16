@@ -4,17 +4,20 @@
 \alias{ts_impute_vec}
 \title{Missing Value Imputation for Time Series}
 \usage{
-ts_impute_vec(x, period = 1, lambda = NULL)
+ts_impute_vec(x, period = 1, lambda = NULL, method = c("linear", "spline"))
 }
 \arguments{
 \item{x}{A numeric vector.}
 
-\item{period}{A seasonal period to use during the transformation. If \code{period = 1},
+\item{period}{A seasonal period to use during the default linear method. If \code{period = 1},
 linear interpolation is performed. If \code{period > 1}, a robust STL decomposition is
 first performed and a linear interpolation is applied to the seasonally adjusted data.}
 
 \item{lambda}{A box cox transformation parameter. If set to \code{"auto"}, performs
 automated lambda selection.}
+
+\item{method}{Interpolation method. Use \code{"linear"} for the default behavior
+or \code{"spline"} for cubic spline interpolation with \code{period = 1}.}
 }
 \value{
 A \code{numeric} vector with the missing values imputed.
@@ -40,6 +43,14 @@ For seasonal series with \code{period > 1}, a robust Seasonal Trend Loess (STL) 
 Then a linear interpolation is applied to the seasonally adjusted data, and
 the seasonal component is added back.
 
+\strong{Spline Interpolation}
+
+For a nonseasonal series, \code{method = "spline"} uses \code{\link[zoo:na.spline]{zoo::na.spline()}} to
+fill gaps using the observed values. The spline also extrapolates at the
+ends of the series. With one observation, interpolation is constant
+on the working scale. If supplied, the Box Cox transformation is applied
+before fitting the spline and inverted before returning the result.
+
 \strong{Box Cox Transformation}
 
 In many circumstances, a Box Cox transformation can help. Especially if the series is multiplicative
@@ -57,6 +68,9 @@ values
 
 # Linear interpolation
 ts_impute_vec(values, period = 1, lambda = NULL)
+
+# Cubic spline interpolation across a gap in a curved series
+ts_impute_vec(c(1, 4, NA, 16, 25), method = "spline")
 
 # Seasonal Interpolation: set period = 4
 ts_impute_vec(values, period = 4, lambda = NULL)
