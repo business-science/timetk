@@ -115,7 +115,7 @@ fourier_vec.double <- function(x, period, K = 1, type = c("sin", "cos"), scale_f
 #' @export
 fourier_vec.Date <- function(x, period, K = 1, type = c("sin", "cos"), scale_factor = NULL) {
 
-    x_num    <- as.POSIXct(x) %>% as.numeric() %>% as.integer()
+    x_num    <- trunc(as.numeric(as.POSIXct(x)))
 
     if (is.null(scale_factor)) {
         scale_factor <- date_to_seq_scale_factor(x)
@@ -130,7 +130,7 @@ fourier_vec.Date <- function(x, period, K = 1, type = c("sin", "cos"), scale_fac
 #' @export
 fourier_vec.POSIXct <- function(x, period, K = 1, type = c("sin", "cos"), scale_factor = NULL) {
 
-    x_num    <- as.numeric(x) %>% as.integer()
+    x_num    <- trunc(as.numeric(x))
 
     if (is.null(scale_factor)) {
         scale_factor <- date_to_seq_scale_factor(x)
