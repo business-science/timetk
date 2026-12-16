@@ -11,6 +11,10 @@
 #' One of: "all", "none", "World", "US", "CA", "GB", "FR", "IT", "JP", "CH", "DE".
 #' @param .exchange_set Return binary holidays based on Stock Exchange Calendars.
 #' One of: "all", "none", "NYSE", "LONDON", "NERC", "TSX", "ZURICH".
+#' @param .include_adjacent If `TRUE`, add `_before` and `_after` columns for
+#'   each selected holiday feature. These mark the calendar days immediately
+#'   before and after the holiday, even if the holiday itself is absent from
+#'   `.data`. This option requires at least one date and no missing dates.
 #'
 #' @return Returns a `tibble` object describing the holiday timeseries.
 #'
@@ -36,7 +40,9 @@
 #'
 #' Exchange-based holdiay sets are useful for identifying __non-working days.__
 #' Filter on an index to identify all holidays that are commonly non-working.
-#'
+#' Exchange sets use the closing dates in their `timeDate` calendar, including
+#' observed holiday closures supplied by that calendar. Select both individual
+#' holidays and an exchange set to see the holiday dates and closures separately.
 #'
 #' @seealso
 #'
@@ -83,7 +89,14 @@
 #'         .locale_set      = c("World", "IT"),
 #'         .exchange_set    = "none")
 #'
-#'
+#' # Christmas Day and the NYSE closure on the following Monday
+#' tibble(index = as.Date(c("2022-12-25", "2022-12-26"))) %>%
+#'     tk_augment_holiday_signature(
+#'         index,
+#'         .holiday_pattern = "^US_ChristmasDay$",
+#'         .locale_set = "none",
+#'         .exchange_set = "NYSE",
+#'         .include_adjacent = TRUE)
 #'
 #' @name tk_augment_holiday
 NULL
@@ -94,10 +107,14 @@ tk_augment_holiday_signature <- function(.data,
                                          .date_var = NULL,
                                          .holiday_pattern = ".",
                                          .locale_set = c("all", "none", "World", "US", "CA", "GB", "FR", "IT", "JP", "CH", "DE"),
-                                         .exchange_set = c("all", "none", "NYSE", "LONDON", "NERC", "TSX", "ZURICH")
+                                         .exchange_set = c("all", "none", "NYSE", "LONDON", "NERC", "TSX", "ZURICH"),
+                                         .include_adjacent = FALSE
                                          ) {
 
     # Checks
+    if (!rlang::is_bool(.include_adjacent)) {
+        stop("`.include_adjacent` must be TRUE or FALSE.", call. = FALSE)
+    }
     if (is.data.frame(.data)) {
         if (rlang::quo_is_null(rlang::enquo(.date_var))) {
             # .date_var is NULL
@@ -115,7 +132,8 @@ tk_augment_holiday_signature.data.frame <- function(.data,
                                                     .date_var = NULL,
                                                     .holiday_pattern = ".",
                                                     .locale_set = c("all", "none", "World", "US", "CA", "GB", "FR", "IT", "JP", "CH", "DE"),
-                                                    .exchange_set = c("all", "none", "NYSE", "LONDON", "NERC", "TSX", "ZURICH")
+                                                    .exchange_set = c("all", "none", "NYSE", "LONDON", "NERC", "TSX", "ZURICH"),
+                                                    .include_adjacent = FALSE
                                                     ) {
 
     date_var_expr <- rlang::enquo(.date_var)
@@ -138,14 +156,32 @@ tk_augment_holiday_signature.data.frame <- function(.data,
     # Bind Time Series Signature
     ret_1 <- dplyr::ungroup(.data)
 
-    ret_2 <- ret_1 %>%
-        dplyr::pull(dplyr::all_of(date_var)) %>%
-        tk_get_holiday_signature(
-            holiday_pattern = .holiday_pattern,
-            locale_set      = .locale_set,
-            exchange_set    = .exchange_set
-        ) %>%
-        dplyr::select(-1)
+    index <- dplyr::pull(ret_1, dplyr::all_of(date_var))
+    calendar_index <- index
+    if (.include_adjacent) {
+        index <- lubridate::as_date(index)
+        if (!length(index) || anyNA(index)) {
+            stop("`.include_adjacent = TRUE` requires at least one date and no missing dates.", call. = FALSE)
+        }
+        calendar_index <- unique(c(index, index + 1L, index - 1L))
+    }
+
+    calendar <- tk_get_holiday_signature(
+        calendar_index,
+        holiday_pattern = .holiday_pattern,
+        locale_set      = .locale_set,
+        exchange_set    = .exchange_set
+    )
+    ret_2 <- dplyr::select(calendar, -1)
+    if (.include_adjacent) {
+        before <- ret_2[match(index + 1L, calendar$index), ]
+        after  <- ret_2[match(index - 1L, calendar$index), ]
+        if (ncol(ret_2)) {
+            names(before) <- paste0(names(ret_2), "_before")
+            names(after)  <- paste0(names(ret_2), "_after")
+        }
+        ret_2 <- dplyr::bind_cols(ret_2[match(index, calendar$index), ], before, after)
+    }
 
     ret <- dplyr::bind_cols(ret_1, ret_2)
 
@@ -164,6 +200,7 @@ tk_augment_holiday_signature.default <- function(.data,
                                                  .date_var = NULL,
                                                  .holiday_pattern = ".",
                                                  .locale_set = c("all", "none", "World", "US", "CA", "GB", "FR", "IT", "JP", "CH", "DE"),
-                                                 .exchange_set = c("all", "none", "NYSE", "LONDON", "NERC", "TSX", "ZURICH")) {
+                                                 .exchange_set = c("all", "none", "NYSE", "LONDON", "NERC", "TSX", "ZURICH"),
+                                                 .include_adjacent = FALSE) {
     stop(paste0("`tk_augment_holiday_signature` has no method for class ", class(.data)[[1]]))
 }
