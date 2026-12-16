@@ -4,13 +4,18 @@
 \alias{tk_summary_diagnostics}
 \title{Group-wise Time Series Summary}
 \usage{
-tk_summary_diagnostics(.data, .date_var)
+tk_summary_diagnostics(.data, .date_var, .diff_units = "seconds")
 }
 \arguments{
 \item{.data}{A \code{tibble} or \code{data.frame} with a time-based column}
 
 \item{.date_var}{A column containing either date or date-time values.
 If missing, attempts to auto-detect the date or date-time column.}
+
+\item{.diff_units}{Units for the numeric \code{diff.*} columns. Choose \code{"seconds"}
+(default), \code{"minutes"}, \code{"hours"}, \code{"days"}, \code{"weeks"}, \code{"months"}, or \code{"years"}.
+Months and years are elapsed-time units based on a 365.25-day year
+and one twelfth of that year per month.}
 }
 \value{
 A \code{tibble} or \code{data.frame} with timeseries summary features
@@ -42,7 +47,7 @@ m4_monthly \%>\%
 # Monthly Data
 m4_monthly \%>\%
     group_by(id) \%>\%
-    tk_summary_diagnostics()
+    tk_summary_diagnostics(.diff_units = "months")
 
 
 }

@@ -6,6 +6,10 @@
 #' @param .data A `tibble` or `data.frame` with a time-based column
 #' @param .date_var A column containing either date or date-time values.
 #'  If missing, attempts to auto-detect the date or date-time column.
+#' @param .diff_units Units for the numeric `diff.*` columns. Choose `"seconds"`
+#'  (default), `"minutes"`, `"hours"`, `"days"`, `"weeks"`, `"months"`, or `"years"`.
+#'  Months and years are elapsed-time units based on a 365.25-day year
+#'  and one twelfth of that year per month.
 #'
 #' @return A `tibble` or `data.frame` with timeseries summary features
 #'
@@ -32,12 +36,12 @@
 #' # Monthly Data
 #' m4_monthly %>%
 #'     group_by(id) %>%
-#'     tk_summary_diagnostics()
+#'     tk_summary_diagnostics(.diff_units = "months")
 #'
 #'
 #' @name tk_summary_diagnostics
 #' @export
-tk_summary_diagnostics <- function(.data, .date_var) {
+tk_summary_diagnostics <- function(.data, .date_var, .diff_units = "seconds") {
 
     # Tidyeval Setup
     date_var_expr <- rlang::enquo(.date_var)
@@ -60,7 +64,15 @@ tk_summary_diagnostics <- function(.data, .date_var) {
 }
 
 #' @export
-tk_summary_diagnostics.data.frame <- function(.data, .date_var) {
+tk_summary_diagnostics.data.frame <- function(.data, .date_var, .diff_units = "seconds") {
+    seconds_in_day <- 24 * 60 * 60
+    seconds_in_year <- 365.25 * seconds_in_day
+    seconds_per_unit <- c(
+        seconds = 1, minutes = 60, hours = 3600, days = seconds_in_day,
+        weeks = 7 * seconds_in_day, months = seconds_in_year / 12,
+        years = seconds_in_year
+    )
+    .diff_units <- match.arg(.diff_units, names(seconds_per_unit))
 
 
     # Tidyeval Setup
@@ -80,12 +92,17 @@ tk_summary_diagnostics.data.frame <- function(.data, .date_var) {
         dplyr::pull(!! date_var_expr) %>%
         tk_get_timeseries_summary()
 
+    if (.diff_units != "seconds") {
+        data_formatted <- data_formatted %>%
+            dplyr::mutate(dplyr::across(dplyr::starts_with("diff."), ~ .x / seconds_per_unit[[.diff_units]]))
+    }
+
     return(data_formatted)
 
 }
 
 #' @export
-tk_summary_diagnostics.grouped_df <- function(.data, .date_var) {
+tk_summary_diagnostics.grouped_df <- function(.data, .date_var, .diff_units = "seconds") {
 
     # Tidy Eval Setup
     date_var_expr <- rlang::enquo(.date_var)
@@ -105,7 +122,8 @@ tk_summary_diagnostics.grouped_df <- function(.data, .date_var) {
             .x         = data,
             .f         = function(df) tk_summary_diagnostics(
                 .data         = df,
-                .date_var     = !! date_var_expr
+                .date_var     = !! date_var_expr,
+                .diff_units   = .diff_units
             )
         )) %>%
         dplyr::select(-data) %>%
