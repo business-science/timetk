@@ -18,14 +18,10 @@ tk_ts_.default(data, select, start, end, frequency, deltat, ts.eps, silent)
 \item{select}{\strong{Applicable to tibbles and data frames only}.
 The column or set of columns to be coerced to \code{ts} class.}
 
-\item{start}{the time of the first observation.  Either a single
-    number or a vector of two numbers (the second of which is an integer),
-    which specify a natural time
-    unit and a (1-based) number of samples into the time unit.  See
-    the examples for the use of the second form.}
+\item{start}{Numeric start time passed to \code{stats::ts()}.}
 
-\item{end}{the time of the last observation, specified in the same way
-    as \code{start}.}
+\item{end}{The time of the last observation, as a number or a pair giving
+the time unit and the one-based period within that unit.}
 
 \item{frequency}{the number of observations per unit of time.}
 
