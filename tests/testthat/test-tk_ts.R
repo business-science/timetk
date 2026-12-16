@@ -70,3 +70,48 @@ test_that("zoo to ts test returns ts with correct rows and columns.", {
                        freq = 252, start = 2015)) # date_var not used
 
 })
+
+test_that("automatic start uses the dates of each monthly series", {
+    july <- tibble::tibble(
+        date = as.Date(c("2016-09-01", "2016-07-01", "2016-08-01")),
+        value = c(30, 10, 20)
+    )
+    january <- tibble::tibble(
+        date = zoo::as.yearmon(c("Jan 2017", "Feb 2017", "Mar 2017")),
+        value = c(10, 20, 30)
+    )
+
+    jul_ts <- tk_ts(july, select = value, start = "auto", frequency = 12)
+    jan_ts <- tk_ts(january, select = value, start = "auto", frequency = 12)
+    expect_equal(stats::start(jul_ts), c(2016, 7))
+    expect_equal(stats::start(jan_ts), c(2017, 1))
+    expect_equal(as.numeric(jul_ts), c(10, 20, 30))
+    expect_equal(stats::start(tk_ts(july, select = value, frequency = 12)), c(1, 1))
+    expect_equal(stats::start(tk_ts(july, select = value, frequency = 12, start = c(2000, 3))), c(2000, 3))
+    expect_equal(stats::start(tk_ts(july, select = value, frequency = 12, end = c(2000, 3))), c(2000, 1))
+})
+
+test_that("automatic start handles yearly and quarterly calendars", {
+    annual <- tibble::tibble(date = as.Date(c("2023-06-01", "2024-06-01")), value = c(1, 2))
+    expect_equal(stats::start(tk_ts(annual, select = value, start = "auto")), c(2023, 1))
+
+    quarterly <- tibble::tibble(
+        date = as.POSIXct(c("2023-12-31 23:30:00", "2024-03-31 23:30:00"), tz = "America/Los_Angeles"),
+        value = c(1, 2)
+    )
+    quarter_ts <- tk_ts_(quarterly, select = "value", start = "auto", deltat = 1 / 4)
+    expect_equal(stats::start(quarter_ts), c(2023, 4))
+    expect_equal(stats::end(quarter_ts), c(2024, 1))
+})
+
+test_that("automatic start rejects ambiguous calendar series", {
+    monthly <- tibble::tibble(date = as.Date(c("2023-01-01", "2023-03-01")), value = c(1, 2))
+    expect_error(tk_ts(monthly, start = "auto", frequency = 12), "one observation per consecutive")
+
+    monthly$date[2] <- as.Date("2023-01-31")
+    expect_error(tk_ts(monthly, start = "auto", frequency = 12), "one observation per consecutive")
+    monthly$date[2] <- NA
+    expect_error(tk_ts(monthly, start = "auto", frequency = 12), "one observation per consecutive")
+    expect_error(tk_ts(monthly, start = "auto", frequency = 52), "frequency of 1, 4, or 12")
+    expect_error(tk_ts(c(1, 2), start = "auto"), "requires a data frame")
+})

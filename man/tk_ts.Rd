@@ -33,14 +33,14 @@ tk_ts_(
 \item{select}{\strong{Applicable to tibbles and data frames only}.
 The column or set of columns to be coerced to \code{ts} class.}
 
-\item{start}{the time of the first observation.  Either a single
-    number or a vector of two numbers (the second of which is an integer),
-    which specify a natural time
-    unit and a (1-based) number of samples into the time unit.  See
-    the examples for the use of the second form.}
+\item{start}{The time of the first observation, as a number or a pair giving
+the time unit and the one-based period within that unit. Use
+\code{start = "auto"} to take the start from the first calendar period of the
+date index. This requires one observation in each consecutive year,
+quarter, or month for \code{frequency} values of 1, 4, or 12, respectively.}
 
-\item{end}{the time of the last observation, specified in the same way
-    as \code{start}.}
+\item{end}{The time of the last observation, as a number or a pair giving
+the time unit and the one-based period within that unit.}
 
 \item{frequency}{the number of observations per unit of time.}
 
@@ -74,6 +74,8 @@ The \code{select} argument is used to select subsets
 of columns from the incoming data.frame.
 Only columns containing numeric data are coerced. \emph{At a minimum, a \code{frequency}
 and a \code{start} should be specified.}
+For example, \code{tk_ts(data, start = "auto", frequency = 12)} starts a monthly
+series in the first month of its date index.
 
 For non-data.frame object classes (e.g. \code{xts}, \code{zoo}, \code{timeSeries}, etc) the objects are coerced
 using \code{stats::ts()}.
