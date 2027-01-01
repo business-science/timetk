@@ -5,6 +5,13 @@
 #' @param data A time-based tibble or time-series object.
 #' @param select __Applicable to tibbles and data frames only__.
 #' The column or set of columns to be coerced to `ts` class.
+#' @param start The time of the first observation, as a number or a pair giving
+#' the time unit and the one-based period within that unit. Use
+#' `start = "auto"` to take the start from the first calendar period of the
+#' date index. This requires one observation in each consecutive year,
+#' quarter, or month for `frequency` values of 1, 4, or 12, respectively.
+#' @param end The time of the last observation, as a number or a pair giving
+#' the time unit and the one-based period within that unit.
 #' @param silent Used to toggle printing of messages and warnings.
 #' @inheritParams stats::ts
 #'
@@ -22,6 +29,8 @@
 #' of columns from the incoming data.frame.
 #' Only columns containing numeric data are coerced. _At a minimum, a `frequency`
 #' and a `start` should be specified._
+#' For example, `tk_ts(data, start = "auto", frequency = 12)` starts a monthly
+#' series in the first month of its date index.
 #'
 #' For non-data.frame object classes (e.g. `xts`, `zoo`, `timeSeries`, etc) the objects are coerced
 #' using `stats::ts()`.
@@ -82,6 +91,9 @@ tk_ts <- function(data, select = NULL, start = 1, end = numeric(), frequency = 1
         deltat <- 1/frequency
     if (frequency > 1 && abs(frequency - round(frequency)) < ts.eps)
         frequency <- round(frequency)
+    if (identical(start, "auto")) {
+        start <- tk_ts_calendar_start(data, frequency)
+    }
     if (length(start) > 1L) {
         start <- start[1L] + (start[2L] - 1)/frequency
     }
@@ -125,6 +137,9 @@ tk_ts_ <- function(data, select = NULL, start = 1, end = numeric(), frequency = 
         deltat <- 1/frequency
     if (frequency > 1 && abs(frequency - round(frequency)) < ts.eps)
         frequency <- round(frequency)
+    if (identical(start, "auto")) {
+        start <- tk_ts_calendar_start(data, frequency)
+    }
     if (length(start) > 1L) {
         start <- start[1L] + (start[2L] - 1)/frequency
     }
@@ -146,9 +161,30 @@ tk_ts_ <- function(data, select = NULL, start = 1, end = numeric(), frequency = 
 
 }
 
+tk_ts_calendar_start <- function(data, frequency) {
+    if (!is.data.frame(data)) {
+        stop('`start = "auto"` requires a data frame with a date or date-time column.', call. = FALSE)
+    }
+    if (!(frequency %in% c(1, 4, 12))) {
+        stop('`start = "auto"` requires a frequency of 1, 4, or 12.', call. = FALSE)
+    }
+
+    index <- tk_index(data)
+    year <- lubridate::year(index)
+    month <- lubridate::month(index)
+    period <- year * frequency + (month - 1) %/% (12 / frequency)
+    if (any(!is.finite(period)) || any(diff(sort(period)) != 1)) {
+        stop('`start = "auto"` requires one observation per consecutive calendar period.', call. = FALSE)
+    }
+
+    first <- min(period)
+    c(first %/% frequency, first %% frequency + 1)
+}
+
 #' S3 methods for ts method dispatch
 #'
 #' Method dispatch for ts
+#' @param start Numeric start time passed to `stats::ts()`.
 #' @inheritParams tk_ts
 #' @return A character vector
 #' @name tk_ts_dispatch_
