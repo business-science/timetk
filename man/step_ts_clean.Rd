@@ -127,7 +127,7 @@ recipe_box_cox \%>\% tidy(1)
 \references{
 \itemize{
 \item \href{https://github.com/robjhyndman/forecast}{Forecast R Package}
-\item \href{https://otexts.com/fpp2/missing-outliers.html}{Forecasting Principles & Practices: Dealing with missing values and outliers}
+\item \href{https://otexts.com/fpp2/practical.html#sec-missing-outliers}{Forecasting Principles & Practices: Dealing with missing values and outliers}
 }
 }
 \seealso{

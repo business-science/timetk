@@ -74,7 +74,7 @@ m4_daily \%>\%
 \references{
 \itemize{
 \item \href{https://github.com/robjhyndman/forecast}{Forecast R Package}
-\item \href{https://otexts.com/fpp2/transformations.html}{Forecasting: Principles & Practices: Transformations & Adjustments}
+\item \href{https://otexts.com/fpp2/toolbox.html#sec-transformations}{Forecasting: Principles & Practices: Transformations & Adjustments}
 \item Guerrero, V.M. (1993) Time-series analysis supported by power transformations. \emph{Journal of Forecasting}, 12,  37--48.
 }
 }

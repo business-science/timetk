@@ -43,7 +43,7 @@
 #'
 #' @references
 #' - [Forecast R Package](https://github.com/robjhyndman/forecast)
-#' - [Forecasting: Principles & Practices: Transformations & Adjustments](https://otexts.com/fpp2/transformations.html)
+#' - [Forecasting: Principles & Practices: Transformations & Adjustments](https://otexts.com/fpp2/toolbox.html#sec-transformations)
 #' - Guerrero, V.M. (1993) Time-series analysis supported by power transformations. _Journal of Forecasting_, 12,  37--48.
 #'
 #' @examples

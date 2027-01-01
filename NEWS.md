@@ -1,3 +1,8 @@
+# timetk 2.9.2
+
+- Fixed `tk_augment_slidify()` for purrr 1.3.0, which removed `cross_df()`.
+  Rolling columns keep their original order when multiple periods are requested.
+
 # timetk 2.9.0
 
 ### Anomalize Integration:

@@ -104,21 +104,10 @@ tk_augment_slidify.data.frame <- function(.data,
                                           .partial = FALSE,
                                           .names = "auto") {
 
-    # column_expr <- enquo(.value)
-    col_nms   <- names(tidyselect::eval_select(rlang::enquo(.value), .data))
-    col_exprs <- rlang::syms(col_nms)
+    col_nms <- names(tidyselect::eval_select(rlang::enquo(.value), .data))
 
-    # print(col_nms)
-    # print(.period)
-
-    grid <- purrr::cross_df(
-        .l = list(
-            col   = col_nms,
-            per   = .period
-        )
-    )
-
-    # print(grid)
+    # Keep all selected columns together for each period so .names stays aligned.
+    grid <- tidyr::expand_grid(per = .period, col = col_nms)
 
     ret_1 <- .data
 

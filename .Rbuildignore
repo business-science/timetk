@@ -17,4 +17,5 @@ img
 ^codecov\.yml$
 ^\.github$
 ^CRAN-SUBMISSION$
-^\vignettes\temp_archive$
+^vignettes/temp_archive$
+^vignettes/TK0[0-35-9]_.*\.Rmd$

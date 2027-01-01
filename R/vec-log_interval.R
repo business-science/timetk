@@ -47,7 +47,7 @@
 #' Other common transformations to reduce variance: `log()`, `log1p()` and `sqrt()`
 #'
 #' @references
-#' - [Forecasting: Principles & Practices: Forecasts constrained to an interval](https://otexts.com/fpp2/limits.html)
+#' - [Forecasting: Principles & Practices: Forecasts constrained to an interval](https://otexts.com/fpp2/practical.html#sec-limits)
 #'
 #' @examples
 #' library(dplyr)

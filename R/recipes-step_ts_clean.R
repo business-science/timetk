@@ -56,7 +56,7 @@
 #'
 #' @references
 #' - [Forecast R Package](https://github.com/robjhyndman/forecast)
-#' - [Forecasting Principles & Practices: Dealing with missing values and outliers](https://otexts.com/fpp2/missing-outliers.html)
+#' - [Forecasting Principles & Practices: Dealing with missing values and outliers](https://otexts.com/fpp2/practical.html#sec-missing-outliers)
 #'
 #' @examples
 #'

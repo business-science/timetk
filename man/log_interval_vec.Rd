@@ -70,7 +70,7 @@ values_trans_forecast \%>\%
 }
 \references{
 \itemize{
-\item \href{https://otexts.com/fpp2/limits.html}{Forecasting: Principles & Practices: Forecasts constrained to an interval}
+\item \href{https://otexts.com/fpp2/practical.html#sec-limits}{Forecasting: Principles & Practices: Forecasts constrained to an interval}
 }
 }
 \seealso{

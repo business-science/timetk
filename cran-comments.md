@@ -1,11 +1,13 @@
-## Test environments
-* local OS X install, R 4.0.2
-* ubuntu 18.04, Windows-Latest, Mac OS Latest (GH Actions)
-* win-builder (devel and release)
+## Update to timetk 2.9.2
 
-## R CMD check results
+This patch fixes the CRAN example failures caused by purrr 1.3.0 making
+`cross_df()` defunct. `tk_augment_slidify()` now uses `tidyr::expand_grid()`.
+A regression test covers rolling column order and custom names.
 
-0 errors | 0 warnings | 1 notes
+## Test environment
 
-* This is an update
-* NOTE 1: Non-ASCII Characters are in the wikipedia_traffic_daily dataset. Several of the websites are Russian, Japanese. 
+macOS arm64, R 4.5.2, purrr 1.3.0
+
+## R CMD check --as-cran results
+
+0 errors | 0 warnings | 0 notes
