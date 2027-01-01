@@ -122,9 +122,13 @@ tk_augment_lags.grouped_df <- function(.data,
                                        .lags = 1,
                                        .names = "auto") {
 
-    # Tidy Eval Setup
     column_expr <- enquo(.value)
     group_names <- dplyr::group_vars(.data)
+    result <- augment_grouped_lag_column(
+        .data, column_expr, .lags, .names, group_names,
+        tk_augment_lags.data.frame
+    )
+    if (!is.null(result)) return(result)
 
     .data %>%
         tidyr::nest() %>%
@@ -142,6 +146,35 @@ tk_augment_lags.grouped_df <- function(.data,
         dplyr::group_by_at(.vars = group_names)
 }
 
+
+augment_grouped_lag_column <- function(data, column, lags, names, groups,
+                                       augment, leads = FALSE) {
+    if (!rlang::quo_is_symbol(column) || !identical(names, "auto") ||
+        !identical(class(data), c("grouped_df", "tbl_df", "tbl", "data.frame")) ||
+        !dplyr::group_by_drop_default(data) || nrow(data) == 0L ||
+        !is.numeric(lags) || length(lags) == 0L ||
+        !all(is.finite(lags) & lags == trunc(lags))) {
+        return(NULL)
+    }
+
+    column_name <- rlang::as_name(column)
+    new_names <- paste0(column_name, "_lag", lags)
+    if (leads) new_names <- stringr::str_replace_all(new_names, "lag-", "lead")
+    if (!column_name %in% setdiff(colnames(data), groups) || any(new_names %in% groups)) {
+        return(NULL)
+    }
+
+    # Nesting placed groups in first-seen order, with grouping columns first.
+    rows <- dplyr::group_rows(data)
+    first_rows <- vapply(rows, `[[`, integer(1), 1L)
+    row_order <- unlist(rows[order(first_rows)], use.names = FALSE)
+    if (is.unsorted(row_order)) data <- data[row_order, , drop = FALSE]
+
+    result <- augment(data, !!column, lags, names)
+    group_columns <- intersect(colnames(data), groups)
+    result <- result[union(group_columns, colnames(result))]
+    dplyr::group_by_at(result, .vars = groups)
+}
 
 #' @export
 tk_augment_lags.default <- function(.data,
@@ -216,9 +249,13 @@ tk_augment_leads.grouped_df <- function(.data,
                                         .lags = -1,
                                         .names = "auto") {
 
-    # Tidy Eval Setup
     column_expr <- enquo(.value)
     group_names <- dplyr::group_vars(.data)
+    result <- augment_grouped_lag_column(
+        .data, column_expr, .lags, .names, group_names,
+        tk_augment_leads.data.frame, leads = TRUE
+    )
+    if (!is.null(result)) return(result)
 
     .data %>%
         tidyr::nest() %>%
