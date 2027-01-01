@@ -16,7 +16,8 @@ lead_vec(x, lag = -1)
 Negative lags are leads.}
 }
 \value{
-A numeric vector
+A vector of the same length and type as \code{x}. Character vectors and
+factors are supported.
 }
 \description{
 \code{lag_vec()} applies a Lag Transformation.
@@ -30,6 +31,8 @@ The function allows both lags and leads (negative lags).
 \strong{Lag Calculation}
 
 A lag is an offset of \code{lag} periods. \code{NA} values are returned for the number of \code{lag} periods.
+If the absolute offset is at least the length of \code{x}, the result contains
+a missing value for every input element.
 
 \strong{Lead Calculation}
 
