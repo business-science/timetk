@@ -19,6 +19,9 @@
 #'
 #'
 #' @details
+#' With one observation, the next step is one day for Date, one second for
+#' date-time, one month for yearmon, or one quarter for yearqtr.
+#'
 #'
 #' __Future Sequences__
 #'
@@ -163,13 +166,6 @@ tk_make_future_timeseries.POSIXt <- function(idx, length_out, inspect_weekdays =
     tzone <- lubridate::tz(idx)
     lubridate::tz(idx) <- "UTC"
 
-    # If idx is length 1 explicitly pass frequency
-    if (length(idx) == 1) {
-        frequency <- 1
-    } else {
-        frequency <- NULL
-    }
-
     # Handle Date formatted as date-time
     if (idx_summary$scale %in% c("day", "week", "month", "quarter", "year")) {
         idx <- lubridate::as_date(idx)
@@ -180,8 +176,7 @@ tk_make_future_timeseries.POSIXt <- function(idx, length_out, inspect_weekdays =
             inspect_months    = inspect_months,
             skip_values       = skip_values,
             insert_values     = insert_values,
-            n_future          = n_future,
-            frequency         = frequency
+            n_future          = n_future
         )
 
     } else {
@@ -190,8 +185,7 @@ tk_make_future_timeseries.POSIXt <- function(idx, length_out, inspect_weekdays =
             length_out        = length_out,
             skip_values       = skip_values,
             insert_values     = insert_values,
-            n_future          = n_future,
-            frequency         = frequency
+            n_future          = n_future
         )
     }
 
@@ -223,14 +217,7 @@ tk_make_future_timeseries.Date <- function(idx, length_out, inspect_weekdays = F
 
     idx_summary <- tk_get_timeseries_summary(idx)
 
-    # If idx is length 1 explicitly pass frequency
-    if (length(idx) == 1) {
-        frequency <- 86400
-    } else {
-        frequency <- NULL
-    }
-
-    if (idx_summary$scale == "day" && (inspect_weekdays || inspect_months)) {
+    if (length(idx) > 1L && idx_summary$scale == "day" && (inspect_weekdays || inspect_months)) {
 
         # print("day + inspect_weekdays or inspect_months")
 
@@ -238,13 +225,13 @@ tk_make_future_timeseries.Date <- function(idx, length_out, inspect_weekdays = F
         tryCatch({
 
             date_seq <- predict_future_timeseries_daily(
-                idx                = idx,
-                length_out         = length_out,
-                inspect_weekdays   = inspect_weekdays,
-                inspect_months     = inspect_months,
-                skip_values        = skip_values,
-                insert_values      = insert_values,
-                n_future           = n_future
+                idx               = idx,
+                length_out        = length_out,
+                inspect_weekdays  = inspect_weekdays,
+                inspect_months    = inspect_months,
+                skip_values       = skip_values,
+                insert_values     = insert_values,
+                n_future          = n_future
             )
 
         }, error = function(e) {
@@ -255,8 +242,7 @@ tk_make_future_timeseries.Date <- function(idx, length_out, inspect_weekdays = F
                 length_out        = length_out,
                 skip_values       = skip_values,
                 insert_values     = insert_values,
-                n_future          = n_future,
-                frequency         = frequency
+                n_future          = n_future
             )
 
         })
@@ -271,8 +257,7 @@ tk_make_future_timeseries.Date <- function(idx, length_out, inspect_weekdays = F
             length_out        = length_out,
             skip_values       = skip_values,
             insert_values     = insert_values,
-            n_future          = n_future,
-            frequency         = frequency
+            n_future          = n_future
         )
 
     } else if (idx_summary$scale == "week") {
@@ -285,8 +270,7 @@ tk_make_future_timeseries.Date <- function(idx, length_out, inspect_weekdays = F
             length_out        = length_out,
             skip_values       = skip_values,
             insert_values     = insert_values,
-            n_future          = n_future,
-            frequency         = frequency
+            n_future          = n_future
         )
 
     } else if (idx_summary$scale == "month") {
@@ -395,20 +379,13 @@ tk_make_future_timeseries.yearmon <- function(idx, length_out, inspect_weekdays 
         rlang::abort("Argument `length_out` is missing with no default")
     }
 
-    # If idx is length 1 explicitly pass frequency
-    if (length(idx) == 1) {
-        frequency <- 1/12
-    } else {
-        frequency <- NULL
-    }
 
     ret <- make_sequential_timeseries_regular_freq(
         idx               = idx,
         length_out        = length_out,
         skip_values       = skip_values,
         insert_values     = insert_values,
-        n_future          = n_future,
-        frequency         = frequency)
+        n_future          = n_future)
 
     return(ret)
 }
@@ -432,20 +409,12 @@ tk_make_future_timeseries.yearqtr <- function(idx, length_out, inspect_weekdays 
         rlang::abort("Argument `length_out` is missing with no default")
     }
 
-    # If idx is length 1 explicitly pass frequency
-    if (length(idx) == 1) {
-        frequency <- 1/4
-    } else {
-        frequency <- NULL
-    }
-
     ret <- make_sequential_timeseries_regular_freq(
         idx               = idx,
         length_out        = length_out,
         skip_values       = skip_values,
         insert_values     = insert_values,
-        n_future          = n_future,
-        frequency         = frequency)
+        n_future          = n_future)
 
     return(ret)
 }
@@ -468,20 +437,12 @@ tk_make_future_timeseries.numeric <- function(idx, length_out, inspect_weekdays 
         rlang::abort("Argument `length_out` is missing with no default")
     }
 
-    # If idx is length 1 explicitly pass frequency
-    if (length(idx) == 1) {
-        frequency <- 1
-    } else {
-        frequency <- NULL
-    }
-
     ret <- make_sequential_timeseries_regular_freq(
         idx               = idx,
         length_out        = length_out,
         skip_values       = skip_values,
         insert_values     = insert_values,
-        n_future          = n_future,
-        frequency         = frequency)
+        n_future          = n_future)
 
     return(ret)
 }
@@ -552,7 +513,7 @@ predict_future_timeseries_daily <- function(idx, length_out, inspect_weekdays, i
     last_numeric_date <- idx_summary$end %>%
         lubridate::as_datetime() %>%
         as.numeric()
-    frequency         <- idx_summary$diff.median
+    frequency         <- future_interval(idx, idx_summary$diff.median)
     next_numeric_date <- last_numeric_date + frequency
 
     if (is.null(n_future)) n_future <- FALSE
@@ -612,7 +573,7 @@ predict_future_timeseries_daily <- function(idx, length_out, inspect_weekdays, i
     return(ret)
 }
 
-make_sequential_timeseries_irregular_freq <- function(idx, length_out, skip_values, insert_values, n_future, frequency = NULL) {
+make_sequential_timeseries_irregular_freq <- function(idx, length_out, skip_values, insert_values, n_future) {
 
     # n_future will be TRUE/FALSE (and length_out = n_future)
     # - If TRUE, returns the old n_future behavior of number of observations being potentially fewer than n_future
@@ -645,9 +606,7 @@ make_sequential_timeseries_irregular_freq <- function(idx, length_out, skip_valu
 
     # Create date sequence based on index.num and median frequency
     last_numeric_date <- dplyr::last(idx_signature$index.num)
-    if (is.null(frequency)) {
-        frequency <- idx_summary$diff.median
-    }
+    frequency         <- future_interval(idx, idx_summary$diff.median)
     next_numeric_date <- last_numeric_date + frequency
 
     if (is.null(n_future)) n_future <- FALSE
@@ -703,7 +662,7 @@ make_sequential_timeseries_irregular_freq <- function(idx, length_out, skip_valu
 }
 
 
-make_sequential_timeseries_regular_freq <- function(idx, length_out, skip_values, insert_values, n_future, frequency = NULL) {
+make_sequential_timeseries_regular_freq <- function(idx, length_out, skip_values, insert_values, n_future) {
 
     # n_future will be TRUE/FALSE (and length_out = n_future)
     # - If TRUE, returns the old n_future behavior of number of observations being potentially fewer than n_future
@@ -739,9 +698,7 @@ make_sequential_timeseries_regular_freq <- function(idx, length_out, skip_values
 
     # Create date sequence based on index.num and median frequency
     last_numeric_date <- dplyr::last(idx_numeric)
-    if (is.null(frequency)) {
-        frequency <- median_diff
-    }
+    frequency         <- future_interval(idx, median_diff)
     next_numeric_date <- last_numeric_date + frequency
 
     # print(list(
@@ -779,8 +736,8 @@ make_sequential_timeseries_regular_freq <- function(idx, length_out, skip_values
 
     # NEW BEHAVIOR
     # - length_out = "1 year" or 12 periods always returns full observations)
-    idx_summary <- tk_get_timeseries_summary(idx)
     if (length_out_is_chr) {
+        idx_summary <- tk_get_timeseries_summary(idx)
         # Character Period: Return values up to the offset
         endpoint <- lubridate::as_date(idx_summary$end) %+time% period_offset
         less_than_endpoint <- lubridate::as_date(date_sequence) %>% between_time_vec("start", endpoint)
@@ -917,6 +874,16 @@ make_daily_prediction_formula <- function(ts_signature_tbl_train, inspect_weekda
 
 
 
+# The sequence generators use epoch seconds for dates and fractional
+# years for zoo indexes. A single observation has no measured interval.
+future_interval <- function(idx, measured) {
+    if (length(idx) != 1L) return(measured)
+    if (inherits(idx, "Date")) return(86400)
+    if (inherits(idx, "yearmon")) return(1 / 12)
+    if (inherits(idx, "yearqtr")) return(1 / 4)
+    1
+}
+
 #' @keywords internal
 #' @noRd
 convert_length_out_chr_to_num <- function(idx, length_out, include_endpoints) {
@@ -975,8 +942,9 @@ convert_length_out_chr_to_num_regular <- function(idx, length_out, include_endpo
         }
 
         # Calculate approximate horizon
+        interval <- future_interval(idx, idx_summary$diff.median)
         idx_horizon <- tk_make_timeseries(start_date, end_date,
-                                          by = stringr::str_glue("{idx_summary$diff.median} sec"),
+                                          by = stringr::str_glue("{interval} sec"),
                                           include_endpoints = TRUE)
 
         if (include_endpoints) {
@@ -998,7 +966,7 @@ convert_length_out_chr_to_num_zoo <- function(idx, length_out, include_endpoints
         # Get index attributes
         idx_summary <- tk_get_timeseries_summary(idx)
 
-        diff_numeric <- diff(idx) %>% stats::median()
+        diff_numeric <- future_interval(idx, stats::median(diff(idx)))
 
         # Find start / end
         start_zoo     <- idx_summary$end

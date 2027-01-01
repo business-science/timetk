@@ -1,4 +1,6 @@
 context("Testing tk_make_future_timeseries - new")
+library(lubridate)
+library(dplyr)
 
 # tk_make_future_timeseries_signature -----
 
@@ -431,3 +433,16 @@ test_that("tk_make_future_timeseries() handles length 1 inputs", {
 
 })
 
+
+test_that("future_frame uses a daily step only for singleton Date groups", {
+    day <- as.Date("2022-01-21")
+    data <- tibble::tibble(id = c("a", "b", "b"), date = day + c(0, 0, 2))
+    future <- future_frame(dplyr::group_by(data, id), date, .length_out = 3)
+    expect_equal(future$date[future$id == "a"], day + 1:3)
+    expect_equal(future$date[future$id == "b"], day + c(4, 6, 8))
+    expect_equal(tk_make_future_timeseries(day, "3 days"), day + 1:3)
+    expect_equal(tk_make_future_timeseries(zoo::as.yearmon(day), "2 months"),
+                 zoo::as.yearmon(c("2022-02", "2022-03")))
+    expect_equal(tk_make_future_timeseries(zoo::as.yearqtr(day), "6 months"),
+                 zoo::as.yearqtr(c("2022 Q2", "2022 Q3")))
+})

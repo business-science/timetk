@@ -1,4 +1,6 @@
 context("Testing tk_make_future_timeseries")
+library(lubridate)
+library(dplyr)
 
 # tk_make_future_timeseries_signature -----
 
