@@ -8,7 +8,9 @@
 #' @param .data A time series resample specification of of either `rolling_origin`
 #' or `time_series_cv` class or a data frame (tibble) that has been prepared
 #' using [tk_time_series_cv_plan()].
-#' @param ... Additional parameters passed to [plot_time_series()]
+#' @param ... Additional parameters passed to [plot_time_series()]. Use
+#'   `.facet_scales = "fixed"` to share the axis ranges across resample slices.
+#'   The default, `.facet_scales = "free_y"`, allows the y-axis range to vary by slice.
 #'
 #' @return
 #' Returns a static `ggplot` or interactive `plotly` object depending on
@@ -51,8 +53,9 @@
 #'     tk_time_series_cv_plan() %>%
 #'     plot_time_series_cv_plan(
 #'         date, adjusted, # date variable and value variable
-#'         # Additional arguments passed to plot_time_series(),
+#'         # Additional arguments passed to plot_time_series()
 #'         .facet_ncol = 2,
+#'         .facet_scales = "fixed",
 #'         .line_alpha = 0.5,
 #'         .interactive = FALSE
 #'     )

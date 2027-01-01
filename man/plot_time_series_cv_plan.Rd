@@ -22,7 +22,9 @@ using \code{\link[=tk_time_series_cv_plan]{tk_time_series_cv_plan()}}.}
 
 \item{.value}{A column containing numeric values}
 
-\item{...}{Additional parameters passed to \code{\link[=plot_time_series]{plot_time_series()}}}
+\item{...}{Additional parameters passed to \code{\link[=plot_time_series]{plot_time_series()}}. Use
+\code{.facet_scales = "fixed"} to share the axis ranges across resample slices.
+The default, \code{.facet_scales = "free_y"}, allows the y-axis range to vary by slice.}
 
 \item{.smooth}{Logical - Whether or not to include a trendline smoother.
 Uses See \code{\link[=smooth_vec]{smooth_vec()}} to apply a LOESS smoother.}
@@ -68,8 +70,9 @@ resample_spec \%>\%
     tk_time_series_cv_plan() \%>\%
     plot_time_series_cv_plan(
         date, adjusted, # date variable and value variable
-        # Additional arguments passed to plot_time_series(),
+        # Additional arguments passed to plot_time_series()
         .facet_ncol = 2,
+        .facet_scales = "fixed",
         .line_alpha = 0.5,
         .interactive = FALSE
     )
