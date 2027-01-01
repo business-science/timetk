@@ -32,6 +32,11 @@
 #'
 #' When `period = "auto"`, the `tk_time_scale_template()` is used to calculate the frequency.
 #'
+#' The default template selects a five-year cycle for annual data, so a
+#' sufficiently long series with one observation per year returns `5`.
+#' Set `period = "1 year"` to count observations in a one-year cycle or
+#' `period = 1` to specify one observation per cycle.
+#'
 #' __Trend__:
 #'
 #' As an example, the trend of daily data is often best aggregated by evaluating
@@ -68,6 +73,12 @@
 #'
 #' # Automated Frequency Calculation
 #' tk_get_frequency(idx_FB, period = "auto")
+#'
+#' # Compare automatic and explicit periods for annual data
+#' idx_annual <- seq.Date(as.Date("1960-01-01"), as.Date("2017-01-01"), by = "year")
+#' tk_get_frequency(idx_annual)                    # 5
+#' tk_get_frequency(idx_annual, period = "1 year") # 1
+#' tk_get_frequency(idx_annual, period = 1)        # 1
 #'
 #' # Automated Trend Calculation
 #' tk_get_trend(idx_FB, period = "auto")
