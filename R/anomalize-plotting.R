@@ -217,7 +217,7 @@ plot_anomalies.data.frame <- function(
 
     # Add Outliers
     g <- g +
-        ggplot2::geom_point(ggplot2::aes_string(color = "anomaly"), size = .anom_size, alpha = .anom_alpha,
+        ggplot2::geom_point(ggplot2::aes(color = .data$anomaly), size = .anom_size, alpha = .anom_alpha,
                             data = . %>% dplyr::filter(anomaly == "Yes")) +
         ggplot2::scale_color_manual(values = c("Yes" = .anom_color))
 
