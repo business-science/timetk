@@ -12,6 +12,7 @@
 #'  - "1 week"
 #'  - "3 years"
 #'  - "30 minutes"
+#'  - "100 milliseconds" for date-time values
 #'
 #' @param .color_var A categorical column that can be used to change the
 #'  line color
@@ -302,6 +303,14 @@ plot_time_series_boxplot.data.frame <- function(
 
 
     # ---- DATA SETUP ----
+
+    # lubridate accepts subsecond periods expressed as fractional seconds.
+    if (is.character(.period) && length(.period) == 1L &&
+        grepl("^\\s*[0-9]+(\\.[0-9]+)?\\s*milliseconds?\\s*$", .period, ignore.case = TRUE)) {
+        milliseconds <- as.numeric(sub("\\s*milliseconds?\\s*$", "", .period, ignore.case = TRUE))
+        seconds <- format(milliseconds / 1000, scientific = FALSE, trim = TRUE, decimal.mark = ".")
+        .period <- paste(seconds, "seconds")
+    }
 
     # Evaluate Formula
     data_formatted <- tibble::as_tibble(.data) %>%
