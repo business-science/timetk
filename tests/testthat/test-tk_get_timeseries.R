@@ -156,3 +156,12 @@ test <- tk_get_timeseries_unit_frequency()
 test_that("tk_get_timeseries_unit_frequency() test returns correct format.", {
     expect_equal(nrow(test), 1)
 })
+
+test_that("week of month uses the calendar date in the index time zone", {
+    old <- Sys.getenv("TZ", unset = NA_character_)
+    on.exit(if (is.na(old)) Sys.unsetenv("TZ") else Sys.setenv(TZ = old))
+    Sys.setenv(TZ = "America/Chicago")
+    expect_equal(tk_get_timeseries_signature(as.Date("2022-11-01"))$mweek, 1L)
+    tokyo <- as.POSIXct("2022-11-01 00:00:00", tz = "Asia/Tokyo")
+    expect_equal(tk_get_timeseries_signature(tokyo)$mweek, 1L)
+})

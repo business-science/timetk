@@ -14,7 +14,7 @@ test_that("tbl to ts test returns ts with correct rows and columns.", {
     expect_equal(ncol(test_ts_1), 6)
 
     # Reverse coercion
-    expect_tz_warning(test_ts_2 <- tk_tbl(test_ts_1, rename_index = "date", timetk_idx = TRUE))
+    expect_no_warning(test_ts_2 <- tk_tbl(test_ts_1, rename_index = "date", timetk_idx = TRUE))
     expect_identical(FB_tbl %>% dplyr::select(-symbol), test_ts_2)
 
     # Auto-drop columns
@@ -37,7 +37,7 @@ test_that("xts to ts test returns ts with correct rows and columns.", {
     expect_equal(ncol(test_ts_4), 6)
 
     # Reverse coercion
-    expect_tz_warning(test_ts_5 <- test_ts_4 %>% tk_xts())
+    expect_no_warning(test_ts_5 <- test_ts_4 %>% tk_xts())
     expect_identical(FB_xts, test_ts_5)
 
     # Warning if using select field

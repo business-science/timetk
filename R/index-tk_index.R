@@ -107,9 +107,9 @@ tk_index.ts <- function(data, timetk_idx = FALSE, silent = FALSE) {
         # Set time class to date if Date class
         tclass <- attr(tk_idx, "tclass")
         if (!is.null(tclass)) {
-            if ("Date" %in% tclass)    ret <- ret %>% lubridate::as_datetime() %>% lubridate::as_date()
-            if ("yearmon" %in% tclass) ret <- ret %>% lubridate::as_datetime() %>% zoo::as.yearmon()
-            if ("yearqtr" %in% tclass) ret <- ret %>% lubridate::as_datetime() %>% zoo::as.yearqtr()
+            if ("Date" %in% tclass)    ret <- ret %>% as.numeric() %>% lubridate::as_datetime() %>% lubridate::as_date()
+            if ("yearmon" %in% tclass) ret <- ret %>% as.numeric() %>% lubridate::as_datetime() %>% zoo::as.yearmon()
+            if ("yearqtr" %in% tclass) ret <- ret %>% as.numeric() %>% lubridate::as_datetime() %>% zoo::as.yearqtr()
             if ("POSIXt" %in% tclass) {
                 tzone <- attr(ret, "tzone")
                 ret <- ret %>% as.numeric() %>% lubridate::as_datetime(tz = tzone)
@@ -196,9 +196,9 @@ tk_index.xts <- function(data, timetk_idx = FALSE, silent = FALSE) {
 
     # Set time class to date if Date class
     tclass <- xts::tclass(data)
-    if ("Date" %in% tclass)    ret <- ret %>% lubridate::as_datetime() %>% lubridate::as_date()
-    if ("yearmon" %in% tclass) ret <- ret %>% lubridate::as_datetime() %>% zoo::as.yearmon()
-    if ("yearqtr" %in% tclass) ret <- ret %>% lubridate::as_datetime() %>% zoo::as.yearqtr()
+    if ("Date" %in% tclass)    ret <- ret %>% as.numeric() %>% lubridate::as_datetime() %>% lubridate::as_date()
+    if ("yearmon" %in% tclass) ret <- ret %>% as.numeric() %>% lubridate::as_datetime() %>% zoo::as.yearmon()
+    if ("yearqtr" %in% tclass) ret <- ret %>% as.numeric() %>% lubridate::as_datetime() %>% zoo::as.yearqtr()
     if ("POSIXt" %in% tclass) {
         tzone <- attr(ret, "tzone")
         ret <- ret %>% as.numeric() %>% lubridate::as_datetime(tz = tzone)

@@ -30,7 +30,7 @@ test_that("tk_index(ts) test returns correct format.", {
     expect_length(test_index_1, 1008)
 
     # Return non-regularized dates (aka timetk index)
-    expect_tz_warning(test_index_2 <- tk_ts(FB_tbl, frequency = 252, start = 2015, silent = TRUE) %>%
+    expect_no_warning(test_index_2 <- tk_ts(FB_tbl, frequency = 252, start = 2015, silent = TRUE) %>%
         tk_index(timetk_idx = TRUE))
     expect_s3_class(test_index_2, "Date")
     expect_length(test_index_2, 1008)
@@ -85,7 +85,7 @@ test_that("tk_index(xts) test returns correct format.", {
     expect_false(FB_xts %>% has_timetk_idx())
 
     # Return vector of dates
-    expect_tz_warning(test_index_5 <- FB_xts %>% tk_index(timetk_idx = FALSE))
+    expect_no_warning(test_index_5 <- FB_xts %>% tk_index(timetk_idx = FALSE))
     expect_s3_class(test_index_5, "Date")
     expect_length(test_index_5, 1008)
 
@@ -97,7 +97,7 @@ test_that("tk_index(zoo) test returns correct format.", {
     expect_false(FB_zoo %>% has_timetk_idx())
 
     # Return vector of dates
-    expect_tz_warning(test_index_6 <- tk_index(FB_zoo, timetk_idx = FALSE))
+    expect_no_warning(test_index_6 <- tk_index(FB_zoo, timetk_idx = FALSE))
     expect_s3_class(test_index_6, "Date")
     expect_length(test_index_6, 1008)
 
@@ -300,7 +300,7 @@ test_that("tk_index(decomposed.ts) test returns correct format.", {
     expect_true(has_timetk_idx(fit))
 
     expect_type(tk_index(fit), "double")
-    expect_tz_warning(res <- tk_index(fit, timetk_idx = TRUE))
+    expect_no_warning(res <- tk_index(fit, timetk_idx = TRUE))
     expect_s3_class(res, "Date")
 
 
