@@ -1,6 +1,19 @@
 # Changelog
 
-## timetk (development version)
+## timetk 2.9.2
+
+#### CRAN compatibility
+
+- Fixed
+  [`tk_augment_slidify()`](https://business-science.github.io/timetk/reference/tk_augment_slidify.md)
+  for purrr 1.3.0, which removed
+  [`cross_df()`](https://purrr.tidyverse.org/reference/cross.html).
+  Rolling columns keep their original order when multiple periods are
+  requested
+  ([\#174](https://github.com/business-science/timetk/issues/174),
+  [\#176](https://github.com/business-science/timetk/issues/176)).
+
+#### Bug fixes and maintenance
 
 - [`anomalize()`](https://business-science.github.io/timetk/reference/anomalize.md)
   now enforces `.max_anomalies` per series. Only the highest scoring
@@ -38,15 +51,6 @@
   removed partial argument matches in tests and anomaly calculations
   ([\#165](https://github.com/business-science/timetk/issues/165),
   [\#166](https://github.com/business-science/timetk/issues/166)).
-
-## timetk 2.9.2
-
-- Fixed
-  [`tk_augment_slidify()`](https://business-science.github.io/timetk/reference/tk_augment_slidify.md)
-  for purrr 1.3.0, which removed
-  [`cross_df()`](https://purrr.tidyverse.org/reference/cross.html).
-  Rolling columns keep their original order when multiple periods are
-  requested.
 
 ## timetk 2.9.0
 
