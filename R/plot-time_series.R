@@ -425,7 +425,10 @@ plot_time_series.data.frame <- function(
     # Add theme & labs
     g <- g +
         theme_tq() +
-        ggplot2::labs(x = .x_lab, y = .y_lab, title = .title, color = .color_lab)
+        ggplot2::labs(x = .x_lab, y = .y_lab, title = .title)
+    if (!rlang::quo_is_null(color_var_expr)) {
+        g <- g + ggplot2::labs(color = .color_lab)
+    }
 
     # Show Legend?
     if (!.legend_show) {

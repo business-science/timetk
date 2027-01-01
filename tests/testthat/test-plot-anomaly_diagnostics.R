@@ -21,3 +21,11 @@ test_that("anomaly diagnostics plot outliers without deprecated aesthetics", {
     expect_equal(points$x, as.numeric(outliers))
     expect_true(all(points$colour == "#e31a1c"))
 })
+
+test_that("an empty anomaly layer does not warn about unmatched colors", {
+    series <- data.frame(date = as.Date("2024-01-01") + 0:89, value = sin(0:89))
+    plot <- plot_anomaly_diagnostics(series, date, value, .frequency = 7, .trend = 21,
+                                     .max_anomalies = 0, .message = FALSE, .interactive = FALSE)
+    expect_no_warning(points <- ggplot2::layer_data(plot, 3L))
+    expect_equal(nrow(points), 0L)
+})

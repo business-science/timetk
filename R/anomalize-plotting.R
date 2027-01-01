@@ -219,7 +219,7 @@ plot_anomalies.data.frame <- function(
     g <- g +
         ggplot2::geom_point(ggplot2::aes(color = .data$anomaly), size = .anom_size, alpha = .anom_alpha,
                             data = . %>% dplyr::filter(anomaly == "Yes")) +
-        ggplot2::scale_color_manual(values = c("Yes" = .anom_color))
+        ggplot2::scale_color_manual(values = unname(.anom_color))
 
     # Show Legend?
     if (!.legend_show) {
