@@ -394,17 +394,17 @@ plot_time_series.data.frame <- function(
             g <- g +
                 ggplot2::geom_line(
                     ggplot2::aes(y = .value_smooth),
-                    color = .smooth_color,
-                    size  = .smooth_size,
-                    alpha = .smooth_alpha)
+                    color     = .smooth_color,
+                    linewidth = .smooth_size,
+                    alpha     = .smooth_alpha)
 
         } else {
             g <- g +
                 ggplot2::geom_line(
                     ggplot2::aes(y = .value_smooth, group = .color_mod),
-                    color = .smooth_color,
-                    size  = .smooth_size,
-                    alpha = .smooth_alpha
+                    color     = .smooth_color,
+                    linewidth = .smooth_size,
+                    alpha     = .smooth_alpha
                 )
         }
 
