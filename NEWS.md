@@ -1,3 +1,19 @@
+# timetk (development version)
+
+- `anomalize()` now enforces `.max_anomalies` per series. Only the highest
+  scoring candidates up to the cap are flagged and cleaned (#171, #180).
+- Fourier terms are numeric for zoo monthly and quarterly indexes and
+  remain finite beyond the 32-bit epoch range (#159, #183, #149, #189).
+- `future_frame()` handles single-observation groups, including character
+  horizons. See `tk_make_future_timeseries()` for default intervals (#108, #142).
+- Categorical lags and leads preserve their type in short groups (#126, #179).
+- Calendar signatures respect the index time zone for week of month.
+  Index conversions avoid conflicting time zone warnings (#147, #156).
+- Time series smooths and anomaly plots use current ggplot2 aesthetics
+  (#169, #173, #175, #185, #172, #181).
+- Documented invalid month-end subtraction (#130) and removed partial
+  argument matches in tests and anomaly calculations (#165, #166).
+
 # timetk 2.9.2
 
 - Fixed `tk_augment_slidify()` for purrr 1.3.0, which removed `cross_df()`.
