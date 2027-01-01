@@ -21,7 +21,8 @@
 #' the outliers. The default is 0.75, which means that the anomalies will be
 #' cleaned using the 0.75 * lower or upper bound of the recomposed time series,
 #' depending on the direction of the anomaly.
-#' @param .max_anomalies The maximum percent of anomalies permitted to be identified.
+#' @param .max_anomalies The maximum fraction of observations reported as
+#'  anomalies in each series, from 0 to 1.
 #' @param .message A boolean. If `TRUE`, will output information related to automatic frequency
 #' and trend selection (if applicable).
 #'
@@ -75,6 +76,10 @@
 #' which makes it more difficult to be an outlier.
 #' - Increase alpha to make it easier to be an outlier.
 #'
+#' If more observations fall outside the IQR limits than the cap permits,
+#' the observations farthest from the center of the interval are reported.
+#' Ties use input order. The IQR limits define the interval used to identify
+#' candidates.
 #'
 #' - The IQR outlier detection method is used in `forecast::tsoutliers()`.
 #' - A similar outlier detection method is used by Twitter's `AnomalyDetection` package.
@@ -273,26 +278,27 @@ mutate_anomalies_2 <- function(data, target, alpha = 0.05, max_anoms = 0.20) {
 # This is anomalize::iqr()
 iqr_2 <- function(x, alpha = 0.05, max_anoms = 0.2, verbose = FALSE) {
 
+    if (!is.numeric(max_anoms) || length(max_anoms) != 1L || is.na(max_anoms) ||
+        max_anoms < 0 || max_anoms > 1) {
+        stop(".max_anomalies must be a number between 0 and 1.", call. = FALSE)
+    }
+
     quantile_x <- stats::quantile(x, prob = c(0.25, 0.75), na.rm = TRUE)
     iq_range   <- quantile_x[[2]] - quantile_x[[1]]
     limits     <- quantile_x + (0.15 / alpha) * iq_range * c(-1, 1)
 
-    outlier_idx      <- ((x < limits[1]) | (x > limits[2]))
-
     centerline <- sum(limits) / 2
     score <- abs(x - centerline)
+    outlier_idx <- which(x < limits[1] | x > limits[2])
 
-    outlier_reported <- dplyr::case_when(
-        x < limits[1] ~ "Yes",
-        x > limits[2] ~ "Yes",
-        TRUE ~ "No"
-    )
+    if (length(outlier_idx) && length(outlier_idx) / length(x) > max_anoms) {
+        outlier_idx <- outlier_idx[order(score[outlier_idx], decreasing = TRUE, method = "radix")]
+        outlier_idx <- outlier_idx[seq_along(outlier_idx) / length(x) <= max_anoms]
+    }
 
-    direction <- dplyr::case_when(
-        x < limits[1] ~ -1,
-        x > limits[2] ~ 1,
-        TRUE ~ 0
-    )
+    direction <- numeric(length(x))
+    direction[outlier_idx] <- ifelse(x[outlier_idx] < limits[1], -1, 1)
+    outlier_reported <- ifelse(direction == 0, "No", "Yes")
 
     remainder_l1 <- limits[1]
     remainder_l2 <- limits[2]
