@@ -120,7 +120,6 @@ data_tbl %>%
     tk_ts(start = 2016, freq = 365) %>%
     tk_xts()
 #> Warning: Non-numeric columns being dropped: date, x
-#> Warning: 'tzone' attributes are inconsistent
 #>             y          z
 #> 2016-01-01  1  -2.675604
 #> 2016-01-02  3  -5.594445

@@ -161,8 +161,6 @@ taylor_30_min
 # Visualize series
 taylor_30_min %>%
     plot_time_series(date, value, .interactive = FALSE)
-#> Ignoring unknown labels:
-#> • colour : "Legend"
 
 
 # Visualize seasonality
@@ -192,8 +190,6 @@ m4_hourly
 m4_hourly %>%
     group_by(id) %>%
     plot_time_series(date, value, .facet_scales = "free", .interactive = FALSE)
-#> Ignoring unknown labels:
-#> • colour : "Legend"
 
 
 # Visualize seasonality

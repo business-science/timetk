@@ -23,7 +23,8 @@ lead_vec(x, lag = -1)
 
 ## Value
 
-A numeric vector
+A vector of the same length and type as `x`. Character vectors and
+factors are supported.
 
 ## Details
 
@@ -36,7 +37,8 @@ operations. The function allows both lags and leads (negative lags).
 **Lag Calculation**
 
 A lag is an offset of `lag` periods. `NA` values are returned for the
-number of `lag` periods.
+number of `lag` periods. If the absolute offset is at least the length
+of `x`, the result contains a missing value for every input element.
 
 **Lead Calculation**
 

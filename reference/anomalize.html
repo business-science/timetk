@@ -15,7 +15,7 @@ either for a single time series or for multiple time series grouped by a specifi
 
     <a class="navbar-brand me-2" href="../index.html">timetk</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.9.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.9.2.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -156,7 +156,8 @@ depending on the direction of the anomaly.</p></dd>
 
 
 <dt id="arg--max-anomalies">.max_anomalies<a class="anchor" aria-label="anchor" href="#arg--max-anomalies"></a></dt>
-<dd><p>The maximum percent of anomalies permitted to be identified.</p></dd>
+<dd><p>The maximum fraction of observations reported as
+anomalies in each series, from 0 to 1.</p></dd>
 
 
 <dt id="arg--message">.message<a class="anchor" aria-label="anchor" href="#arg--message"></a></dt>
@@ -200,7 +201,10 @@ the 25/75 baseline by an IQR Factor of 3 (3X).
 The <em>IQR Factor = 0.15 / alpha</em> (hence 3X with alpha = 0.05):</p><ul><li><p>To increase the IQR Factor controlling the limits, decrease the alpha,
 which makes it more difficult to be an outlier.</p></li>
 <li><p>Increase alpha to make it easier to be an outlier.</p></li>
-<li><p>The IQR outlier detection method is used in <code><a href="https://pkg.robjhyndman.com/forecast/reference/tsoutliers.html" class="external-link">forecast::tsoutliers()</a></code>.</p></li>
+</ul><p>If more observations fall outside the IQR limits than the cap permits,
+the observations farthest from the center of the interval are reported.
+Ties use input order. The IQR limits define the interval used to identify
+candidates.</p><ul><li><p>The IQR outlier detection method is used in <code><a href="https://pkg.robjhyndman.com/forecast/reference/tsoutliers.html" class="external-link">forecast::tsoutliers()</a></code>.</p></li>
 <li><p>A similar outlier detection method is used by Twitter's <code>AnomalyDetection</code> package.</p></li>
 <li><p>Both Twitter and Forecast tsoutliers methods have been implemented in Business Science's <code>anomalize</code>
 package.</p></li>

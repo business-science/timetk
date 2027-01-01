@@ -123,7 +123,6 @@ data_tbl %>%
     tk_ts(start = 2016, freq = 365) %>%
     tk_zoo()
 #> Warning: Non-numeric columns being dropped: date, x
-#> Warning: 'tzone' attributes are inconsistent
 #>             y          z
 #> 2016-01-01  1  -2.266959
 #> 2016-01-02  3  -4.740005

@@ -129,12 +129,5 @@ FANG %>%
     filter_by_time(.start_date = "start", .end_date = "2013-02") %>%
     plot_time_series(date, adjusted, .facet_ncol = 2, .interactive = FALSE)
 #> .date_var is missing. Using: date
-#> Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
-#> ℹ Please use `linewidth` instead.
-#> ℹ The deprecated feature was likely used in the timetk package.
-#>   Please report the issue at
-#>   <https://github.com/business-science/timetk/issues>.
-#> Ignoring unknown labels:
-#> • colour : "Legend"
 
 ```

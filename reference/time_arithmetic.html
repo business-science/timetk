@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">timetk</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.9.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.9.2.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -124,7 +124,11 @@ time values shifted +/- a period.</p>
     <p>A convenient wrapper for <code><a href="https://lubridate.tidyverse.org/reference/period.html" class="external-link">lubridate::period()</a></code>. Adds and subtracts a period from a
 time-based index. Great for:</p><ul><li><p>Finding a timestamp n-periods into the future or past</p></li>
 <li><p>Shifting a time-based index. Note that <code>NA</code> values may be present where dates don't exist.</p></li>
-</ul><p><strong>Period Specification</strong></p>
+</ul><p>Subtracting 18 months from 2022-08-30 targets February 30, 2021.
+Because that date does not exist, the result is NA with a warning.
+To use the last valid day instead, use lubridate::add_with_rollback()
+with a negative month offset.</p>
+<p><strong>Period Specification</strong></p>
 <p>The <code>period</code> argument accepts complex strings like:</p><ul><li><p>"1 month 4 days 43 minutes"</p></li>
 <li><p>"second = 3, minute = 1, hour = 2, day = 13, week = 1"</p></li>
 </ul></div>

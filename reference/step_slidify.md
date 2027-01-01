@@ -254,6 +254,8 @@ bake(prep(rec_ma_30_names), FB_tbl) %>%
     ggplot(aes(date, adjusted)) +
     geom_line(alpha = 0.5) +
     geom_line(aes(y = adjusted_ma_30), color = "red", size = 1)
+#> Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+#> ℹ Please use `linewidth` instead.
 #> Warning: Removed 29 rows containing missing values or values outside the scale range
 #> (`geom_line()`).
 

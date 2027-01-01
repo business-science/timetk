@@ -300,8 +300,6 @@ library(lubridate)
 FANG %>%
     filter(symbol == "FB") %>%
     plot_time_series(date, adjusted, .interactive = FALSE)
-#> Ignoring unknown labels:
-#> • colour : "Legend"
 
 
 # Works with groups
@@ -310,8 +308,6 @@ FANG %>%
     plot_time_series(date, adjusted,
                      .facet_ncol  = 2,     # 2-column layout
                      .interactive = FALSE)
-#> Ignoring unknown labels:
-#> • colour : "Legend"
 
 
 # Can also group inside & use .color_var

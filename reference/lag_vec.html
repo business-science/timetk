@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">timetk</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.9.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.9.2.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -112,7 +112,8 @@ Negative lags are leads.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A numeric vector</p>
+    <p>A vector of the same length and type as <code>x</code>. Character vectors and
+factors are supported.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -120,7 +121,9 @@ Negative lags are leads.</p></dd>
 <p>This function is <code>NA</code> padded by default so it works well with <code><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">dplyr::mutate()</a></code> operations.
 The function allows both lags and leads (negative lags).</p>
 <p><strong>Lag Calculation</strong></p>
-<p>A lag is an offset of <code>lag</code> periods. <code>NA</code> values are returned for the number of <code>lag</code> periods.</p>
+<p>A lag is an offset of <code>lag</code> periods. <code>NA</code> values are returned for the number of <code>lag</code> periods.
+If the absolute offset is at least the length of <code>x</code>, the result contains
+a missing value for every input element.</p>
 <p><strong>Lead Calculation</strong></p>
 <p>A <em>negative lag</em> is considered a lead. The only difference between <code>lead_vec()</code> and <code>lag_vec()</code> is
 that the <code>lead_vec()</code> function contains a starting negative value.</p>

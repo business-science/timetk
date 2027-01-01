@@ -59,6 +59,9 @@ A vector containing future index of the same class as the incoming index
 
 ## Details
 
+With one observation, the next step is one day for Date, one second for
+date-time, one month for yearmon, or one quarter for yearqtr.
+
 **Future Sequences**
 
 `tk_make_future_timeseries` returns a time series based on the input

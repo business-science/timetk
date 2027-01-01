@@ -43,6 +43,11 @@ Adds and subtracts a period from a time-based index. Great for:
 - Shifting a time-based index. Note that `NA` values may be present
   where dates don't exist.
 
+Subtracting 18 months from 2022-08-30 targets February 30, 2021. Because
+that date does not exist, the result is NA with a warning. To use the
+last valid day instead, use lubridate::add_with_rollback() with a
+negative month offset.
+
 **Period Specification**
 
 The `period` argument accepts complex strings like:

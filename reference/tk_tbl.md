@@ -114,7 +114,6 @@ tk_tbl(data_ts)
 
 # Original date index returned (Only possible if original data has time-based index)
 tk_tbl(data_ts, timetk_idx = TRUE)
-#> Warning: 'tzone' attributes are inconsistent
 #> # A tibble: 5 × 2
 #>   index          x
 #>   <date>     <dbl>

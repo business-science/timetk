@@ -92,7 +92,6 @@ data_ts <- tk_ts(data_tbl)
 tk_index(data_ts, timetk_idx = FALSE) # Returns regularized index
 #> [1] 1 2 3 4 5
 tk_index(data_ts, timetk_idx = TRUE)  # Returns original time-based index vector
-#> Warning: 'tzone' attributes are inconsistent
 #> [1] "2000-01-01" "2000-01-02" "2000-01-03" "2000-01-04" "2000-01-05"
 
 # Coercing back to tbl
@@ -107,7 +106,6 @@ tk_tbl(data_ts, timetk_idx = FALSE) # Returns regularized tbl
 #> 4   1.18      2
 #> 5 -19.1       1
 tk_tbl(data_ts, timetk_idx = TRUE)  # Returns time-based tbl
-#> Warning: 'tzone' attributes are inconsistent
 #> # A tibble: 5 × 3
 #>   index            x     y
 #>   <date>       <dbl> <dbl>

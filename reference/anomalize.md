@@ -68,7 +68,8 @@ anomalize(
 
 - .max_anomalies:
 
-  The maximum percent of anomalies permitted to be identified.
+  The maximum fraction of observations reported as anomalies in each
+  series, from 0 to 1.
 
 - .message:
 
@@ -144,6 +145,11 @@ alpha* (hence 3X with alpha = 0.05):
   which makes it more difficult to be an outlier.
 
 - Increase alpha to make it easier to be an outlier.
+
+If more observations fall outside the IQR limits than the cap permits,
+the observations farthest from the center of the interval are reported.
+Ties use input order. The IQR limits define the interval used to
+identify candidates.
 
 - The IQR outlier detection method is used in
   [`forecast::tsoutliers()`](https://pkg.robjhyndman.com/forecast/reference/tsoutliers.html).

@@ -15,7 +15,7 @@ consolidates 20+ lines of ggplot2 code, and scales well to many time series."><m
 
     <a class="navbar-brand me-2" href="../index.html">timetk</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.9.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.9.2.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -350,8 +350,6 @@ or a numeric value (e.g. <code>smooth_period = 365</code>).</p>
 <span class="r-in"><span><span class="va">FANG</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span></span>
 <span class="r-in"><span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">symbol</span> <span class="op">==</span> <span class="st">"FB"</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span></span>
 <span class="r-in"><span>    <span class="fu">plot_time_series</span><span class="op">(</span><span class="va">date</span>, <span class="va">adjusted</span>, .interactive <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Ignoring unknown labels:</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">•</span> <span style="color: #00BB00;">colour</span> : <span style="color: #0000BB;">"Legend"</span></span>
 <span class="r-plt img"><img src="plot_time_series-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Works with groups</span></span></span>
@@ -360,8 +358,6 @@ or a numeric value (e.g. <code>smooth_period = 365</code>).</p>
 <span class="r-in"><span>    <span class="fu">plot_time_series</span><span class="op">(</span><span class="va">date</span>, <span class="va">adjusted</span>,</span></span>
 <span class="r-in"><span>                     .facet_ncol  <span class="op">=</span> <span class="fl">2</span>,     <span class="co"># 2-column layout</span></span></span>
 <span class="r-in"><span>                     .interactive <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Ignoring unknown labels:</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">•</span> <span style="color: #00BB00;">colour</span> : <span style="color: #0000BB;">"Legend"</span></span>
 <span class="r-plt img"><img src="plot_time_series-2.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Can also group inside &amp; use .color_var</span></span></span>

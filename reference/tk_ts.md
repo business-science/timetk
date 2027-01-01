@@ -156,12 +156,10 @@ data_ts
 tk_index(data_ts, timetk_idx = FALSE)   # Regularized index returned
 #> [1] 2016 2017 2018 2019 2020
 tk_index(data_ts, timetk_idx = TRUE)    # Original date index returned
-#> Warning: 'tzone' attributes are inconsistent
 #> [1] "2016-01-01" "2016-01-02" "2016-01-03" "2016-01-04" "2016-01-05"
 
 # Coerce back to tibble
 data_ts %>% tk_tbl(timetk_idx = TRUE)
-#> Warning: 'tzone' attributes are inconsistent
 #> # A tibble: 5 × 3
 #>   index          y     z
 #>   <date>     <dbl> <dbl>

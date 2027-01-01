@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">timetk</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.9.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.9.2.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -85,6 +85,18 @@
       <small>Source: <a href="https://github.com/business-science/timetk/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="timetk-development-version">timetk (development version)<a class="anchor" aria-label="anchor" href="#timetk-development-version"></a></h2>
+<ul><li>
+<code><a href="../reference/anomalize.html">anomalize()</a></code> now enforces <code>.max_anomalies</code> per series. Only the highest scoring candidates up to the cap are flagged and cleaned (<a href="https://github.com/business-science/timetk/issues/171" class="external-link">#171</a>, <a href="https://github.com/business-science/timetk/issues/180" class="external-link">#180</a>).</li>
+<li>Fourier terms are numeric for zoo monthly and quarterly indexes and remain finite beyond the 32-bit epoch range (<a href="https://github.com/business-science/timetk/issues/159" class="external-link">#159</a>, <a href="https://github.com/business-science/timetk/issues/183" class="external-link">#183</a>, <a href="https://github.com/business-science/timetk/issues/149" class="external-link">#149</a>, <a href="https://github.com/business-science/timetk/issues/189" class="external-link">#189</a>).</li>
+<li>
+<code><a href="../reference/future_frame.html">future_frame()</a></code> handles single-observation groups, including character horizons. See <code><a href="../reference/tk_make_future_timeseries.html">tk_make_future_timeseries()</a></code> for default intervals (<a href="https://github.com/business-science/timetk/issues/108" class="external-link">#108</a>, <a href="https://github.com/business-science/timetk/issues/142" class="external-link">#142</a>).</li>
+<li>Categorical lags and leads preserve their type in short groups (<a href="https://github.com/business-science/timetk/issues/126" class="external-link">#126</a>, <a href="https://github.com/business-science/timetk/issues/179" class="external-link">#179</a>).</li>
+<li>Calendar signatures respect the index time zone for week of month. Index conversions avoid conflicting time zone warnings (<a href="https://github.com/business-science/timetk/issues/147" class="external-link">#147</a>, <a href="https://github.com/business-science/timetk/issues/156" class="external-link">#156</a>).</li>
+<li>Time series smooths and anomaly plots use current ggplot2 aesthetics (<a href="https://github.com/business-science/timetk/issues/169" class="external-link">#169</a>, <a href="https://github.com/business-science/timetk/issues/173" class="external-link">#173</a>, <a href="https://github.com/business-science/timetk/issues/175" class="external-link">#175</a>, <a href="https://github.com/business-science/timetk/issues/185" class="external-link">#185</a>, <a href="https://github.com/business-science/timetk/issues/172" class="external-link">#172</a>, <a href="https://github.com/business-science/timetk/issues/181" class="external-link">#181</a>).</li>
+<li>Documented invalid month-end subtraction (<a href="https://github.com/business-science/timetk/issues/130" class="external-link">#130</a>) and removed partial argument matches in tests and anomaly calculations (<a href="https://github.com/business-science/timetk/issues/165" class="external-link">#165</a>, <a href="https://github.com/business-science/timetk/issues/166" class="external-link">#166</a>).</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2.9.2" id="timetk-292">timetk 2.9.2<a class="anchor" aria-label="anchor" href="#timetk-292"></a></h2>
 <ul><li>Fixed <code><a href="../reference/tk_augment_slidify.html">tk_augment_slidify()</a></code> for purrr 1.3.0, which removed <code><a href="https://purrr.tidyverse.org/reference/cross.html" class="external-link">cross_df()</a></code>. Rolling columns keep their original order when multiple periods are requested.</li>

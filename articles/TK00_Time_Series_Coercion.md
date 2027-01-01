@@ -256,12 +256,6 @@ which returns the default regularized index).
 # Can now retrieve the original date index
 timetk_index <- q10_quarterly_ts_timetk %>%
     tk_index(timetk_idx = TRUE)
-```
-
-    ## Warning in .check_tzones(e1, e2): 'tzone' attributes are inconsistent
-
-``` r
-
 head(timetk_index)
 ```
 
@@ -314,12 +308,6 @@ argument `timetk_idx = TRUE`.
 q10_quarterly_timetk <- q10_quarterly_ts_timetk %>%
     tk_tbl(timetk_idx = TRUE) %>%
     rename(date = index)
-```
-
-    ## Warning in .check_tzones(e1, e2): 'tzone' attributes are inconsistent
-
-``` r
-
 q10_quarterly_timetk
 ```
 
@@ -548,8 +536,6 @@ tk_index(q10_quarterly_ts, timetk_idx = TRUE) %>%
     str()
 ```
 
-    ## Warning in .check_tzones(e1, e2): 'tzone' attributes are inconsistent
-
     ##  Date[1:59], format: "2000-01-01" "2000-04-01" "2000-07-01" "2000-10-01" "2001-01-01" ...
 
 ### To tbl
@@ -755,8 +741,6 @@ result is the original `tbl` that we started with!
 tk_tbl(q10_quarterly_ts, timetk_idx = TRUE)
 ```
 
-    ## Warning in .check_tzones(e1, e2): 'tzone' attributes are inconsistent
-
     ## # A tibble: 59 × 2
     ##    index      value
     ##    <date>     <dbl>
@@ -806,8 +790,6 @@ we get the index of dates rather than the regularized time series.
 tk_index(q10_quarterly_ts, timetk_idx = TRUE)
 ```
 
-    ## Warning in .check_tzones(e1, e2): 'tzone' attributes are inconsistent
-
     ##  [1] "2000-01-01" "2000-04-01" "2000-07-01" "2000-10-01" "2001-01-01"
     ##  [6] "2001-04-01" "2001-07-01" "2001-10-01" "2002-01-01" "2002-04-01"
     ## [11] "2002-07-01" "2002-10-01" "2003-01-01" "2003-04-01" "2003-07-01"
@@ -830,8 +812,6 @@ returned `tbl`.
 
 tk_tbl(q10_quarterly_ts, timetk_idx = TRUE)
 ```
-
-    ## Warning in .check_tzones(e1, e2): 'tzone' attributes are inconsistent
 
     ## # A tibble: 59 × 2
     ##    index      value
@@ -870,8 +850,6 @@ with `timetk_idx = TRUE` is the same as with `timetk_idx = FALSE`.
 
 tk_index(q10_quarterly_xts, timetk_idx = TRUE)
 ```
-
-    ## Warning in .check_tzones(e1, e2): 'tzone' attributes are inconsistent
 
     ##  [1] "2000-01-01" "2000-04-01" "2000-07-01" "2000-10-01" "2001-01-01"
     ##  [6] "2001-04-01" "2001-07-01" "2001-10-01" "2002-01-01" "2002-04-01"
@@ -959,8 +937,6 @@ original index was maintained through each of the conversion steps.
 
 yearqtr_ts %>% tk_tbl(timetk_idx = TRUE)
 ```
-
-    ## Warning in .check_tzones(e1, e2): 'tzone' attributes are inconsistent
 
     ## # A tibble: 59 × 2
     ##    index     value

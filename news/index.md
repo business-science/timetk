@@ -1,5 +1,44 @@
 # Changelog
 
+## timetk (development version)
+
+- [`anomalize()`](https://business-science.github.io/timetk/reference/anomalize.md)
+  now enforces `.max_anomalies` per series. Only the highest scoring
+  candidates up to the cap are flagged and cleaned
+  ([\#171](https://github.com/business-science/timetk/issues/171),
+  [\#180](https://github.com/business-science/timetk/issues/180)).
+- Fourier terms are numeric for zoo monthly and quarterly indexes and
+  remain finite beyond the 32-bit epoch range
+  ([\#159](https://github.com/business-science/timetk/issues/159),
+  [\#183](https://github.com/business-science/timetk/issues/183),
+  [\#149](https://github.com/business-science/timetk/issues/149),
+  [\#189](https://github.com/business-science/timetk/issues/189)).
+- [`future_frame()`](https://business-science.github.io/timetk/reference/future_frame.md)
+  handles single-observation groups, including character horizons. See
+  [`tk_make_future_timeseries()`](https://business-science.github.io/timetk/reference/tk_make_future_timeseries.md)
+  for default intervals
+  ([\#108](https://github.com/business-science/timetk/issues/108),
+  [\#142](https://github.com/business-science/timetk/issues/142)).
+- Categorical lags and leads preserve their type in short groups
+  ([\#126](https://github.com/business-science/timetk/issues/126),
+  [\#179](https://github.com/business-science/timetk/issues/179)).
+- Calendar signatures respect the index time zone for week of month.
+  Index conversions avoid conflicting time zone warnings
+  ([\#147](https://github.com/business-science/timetk/issues/147),
+  [\#156](https://github.com/business-science/timetk/issues/156)).
+- Time series smooths and anomaly plots use current ggplot2 aesthetics
+  ([\#169](https://github.com/business-science/timetk/issues/169),
+  [\#173](https://github.com/business-science/timetk/issues/173),
+  [\#175](https://github.com/business-science/timetk/issues/175),
+  [\#185](https://github.com/business-science/timetk/issues/185),
+  [\#172](https://github.com/business-science/timetk/issues/172),
+  [\#181](https://github.com/business-science/timetk/issues/181)).
+- Documented invalid month-end subtraction
+  ([\#130](https://github.com/business-science/timetk/issues/130)) and
+  removed partial argument matches in tests and anomaly calculations
+  ([\#165](https://github.com/business-science/timetk/issues/165),
+  [\#166](https://github.com/business-science/timetk/issues/166)).
+
 ## timetk 2.9.2
 
 - Fixed

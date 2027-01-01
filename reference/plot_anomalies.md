@@ -256,12 +256,6 @@ walmart_sales_weekly %>%
 #> trend = 52 observations per 1 year
 #> frequency = 13 observations per 1 quarter
 #> trend = 52 observations per 1 year
-#> Warning: `aes_string()` was deprecated in ggplot2 3.0.0.
-#> ℹ Please use tidy evaluation idioms with `aes()`.
-#> ℹ See also `vignette("ggplot2-in-packages")` for more information.
-#> ℹ The deprecated feature was likely used in the timetk package.
-#>   Please report the issue at
-#>   <https://github.com/business-science/timetk/issues>.
 
 
 # Plot Anomalies Decomposition
