@@ -1,4 +1,11 @@
-# timetk (development version)
+# timetk 2.9.2
+
+### CRAN compatibility
+
+- Fixed `tk_augment_slidify()` for purrr 1.3.0, which removed `cross_df()`.
+  Rolling columns keep their original order when multiple periods are requested (#174, #176).
+
+### Bug fixes and maintenance
 
 - `anomalize()` now enforces `.max_anomalies` per series. Only the highest
   scoring candidates up to the cap are flagged and cleaned (#171, #180).
@@ -13,11 +20,6 @@
   (#169, #173, #175, #185, #172, #181).
 - Documented invalid month-end subtraction (#130) and removed partial
   argument matches in tests and anomaly calculations (#165, #166).
-
-# timetk 2.9.2
-
-- Fixed `tk_augment_slidify()` for purrr 1.3.0, which removed `cross_df()`.
-  Rolling columns keep their original order when multiple periods are requested.
 
 # timetk 2.9.0
 
