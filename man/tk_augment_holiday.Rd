@@ -10,7 +10,8 @@ tk_augment_holiday_signature(
   .date_var = NULL,
   .holiday_pattern = ".",
   .locale_set = c("all", "none", "World", "US", "CA", "GB", "FR", "IT", "JP", "CH", "DE"),
-  .exchange_set = c("all", "none", "NYSE", "LONDON", "NERC", "TSX", "ZURICH")
+  .exchange_set = c("all", "none", "NYSE", "LONDON", "NERC", "TSX", "ZURICH"),
+  .include_adjacent = FALSE
 )
 }
 \arguments{
@@ -26,6 +27,11 @@ One of: "all", "none", "World", "US", "CA", "GB", "FR", "IT", "JP", "CH", "DE".}
 
 \item{.exchange_set}{Return binary holidays based on Stock Exchange Calendars.
 One of: "all", "none", "NYSE", "LONDON", "NERC", "TSX", "ZURICH".}
+
+\item{.include_adjacent}{If \code{TRUE}, add \verb{_before} and \verb{_after} columns for
+each selected holiday feature. These mark the calendar days immediately
+before and after the holiday, even if the holiday itself is absent from
+\code{.data}. This option requires at least one date and no missing dates.}
 }
 \value{
 Returns a \code{tibble} object describing the holiday timeseries.
@@ -56,6 +62,9 @@ identify all holidays in that locale.
 
 Exchange-based holdiay sets are useful for identifying \strong{non-working days.}
 Filter on an index to identify all holidays that are commonly non-working.
+Exchange sets use the closing dates in their \code{timeDate} calendar, including
+observed holiday closures supplied by that calendar. Select both individual
+holidays and an exchange set to see the holiday dates and closures separately.
 }
 \examples{
 library(dplyr)
@@ -87,7 +96,14 @@ dates_in_2017_tbl \%>\%
         .locale_set      = c("World", "IT"),
         .exchange_set    = "none")
 
-
+# Christmas Day and the NYSE closure on the following Monday
+tibble(index = as.Date(c("2022-12-25", "2022-12-26"))) \%>\%
+    tk_augment_holiday_signature(
+        index,
+        .holiday_pattern = "^US_ChristmasDay$",
+        .locale_set = "none",
+        .exchange_set = "NYSE",
+        .include_adjacent = TRUE)
 
 }
 \seealso{
