@@ -1,4 +1,3 @@
-# .github/workflows/test-coverage.yml
 name: test-coverage
 
 on:
@@ -6,6 +5,9 @@ on:
     branches: [main, master]
   pull_request:
     branches: [main, master]
+
+permissions:
+  contents: read
 
 jobs:
   test-coverage:
@@ -22,19 +24,27 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::covr
+          extra-packages: |
+            any::covr
+            any::xml2
           needs: coverage
-          # Optional: enable caching
-          # cache-version: 1
 
       - name: Test coverage
         run: |
-          covr::codecov(
+          coverage <- covr::package_coverage(
             quiet = FALSE,
             clean = FALSE,
             install_path = file.path(Sys.getenv("RUNNER_TEMP"), "package")
           )
+          print(coverage)
+          covr::cobertura(coverage, file = "cobertura.xml")
         shell: Rscript {0}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: cobertura.xml
+          if-no-files-found: error
 
       - name: Show testthat output
         if: always()
@@ -48,3 +58,25 @@ jobs:
         with:
           name: coverage-test-failures
           path: ${{ runner.temp }}/package
+
+  upload-coverage:
+    needs: test-coverage
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: coverage-report
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
+        with:
+          # Fork pull requests have read-only permissions and use tokenless uploads.
+          use_oidc: ${{ github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository }}
+          files: cobertura.xml
+          disable_search: true
+          fail_ci_if_error: true
